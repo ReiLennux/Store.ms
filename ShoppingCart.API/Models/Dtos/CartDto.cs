@@ -4,6 +4,6 @@
     {
         public CartHeaderDto CartHeader { get; set; }
 
-        public IEnumerable<CartDetailsDto> CartDetailsDtos { get; set; }
+        public IEnumerable<CartDetailsDto>? CartDetailsDtos { get; set; }
     }
 }

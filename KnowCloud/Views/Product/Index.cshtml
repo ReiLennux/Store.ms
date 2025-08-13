@@ -1,35 +1,30 @@
 ﻿<div class="card shadow border-0 mt-4">
-    <div class="card-header bg-secondary bg-gradient ml-0 py-3 d-flex justify-content-between">
-        <div class="row">
-            <h1 class="text-white roboto-Regular-400">Productos</h1>
-        </div>
-        <ul class="list-group list-group-horizontal-sm pt-2">
-            <a style="text-decoration:none" asp-controller="Product" asp-action="ProductCreate" asp-route-status="approved"> 
-                <li class="list-group-item">Nuevo Producto</li>
-            </a>
-        </ul>
-    </div>
-    <div class="card-body p-4">
-        <table id="tblData" class="table table-bordered table-striped pt-3" style="width:100%">
-            <thead>
-                <tr>
-                    <th class="text-center roboto-light-300">ID</th>
-                    <th class="text-center roboto-light-300">Nombre</th>
-                    <th class="text-center roboto-light-300">Precio</th>
-                    <th class="text-center roboto-light-300">Descripción</th>
-                    <th class="text-center roboto-light-300">Categoria</th>
-                    <th class="text-center roboto-light-300">Acciones</th>
-                </tr>
-            </thead>
-            <tbody>
-
-            </tbody>
-        </table>
-
-    </div>
-
+	<div class="card-header bg-primary bg-gradient py-3">
+		<div class="d-flex justify-content-between align-items-center">
+			<h1 class="text-white mb-0 fw-bold">Productos</h1>
+			<a class="btn btn-success" asp-controller="Product" asp-action="ProductCreate" asp-route-status="approved">
+				<i class="bi bi-plus-circle me-2"></i>Nuevo Producto
+			</a>
+		</div>
+	</div>
+	<div class="card-body p-4">
+		<div class="table-responsive">
+			<table id="tblData" class="table table-striped table-hover align-middle" style="width:100%">
+				<thead class="table-dark">
+					<tr>
+						<th class="fw-bold">ID</th>
+						<th class="fw-bold">Nombre</th>
+						<th class="fw-bold">Precio</th>
+						<th class="fw-bold">Descripción</th>
+						<th class="fw-bold">Categoria</th>
+						<th class="fw-bold text-center">Acciones</th>
+					</tr>
+				</thead>
+				<tbody></tbody>
+			</table>
+		</div>
+	</div>
 </div>
-
 @section Scripts {
-    <script src="~/js/product.js"></script>
+	<script src="~/js/product.js"></script>
 }

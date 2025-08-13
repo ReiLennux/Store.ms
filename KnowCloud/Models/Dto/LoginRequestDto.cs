@@ -4,9 +4,9 @@ namespace KnowCloud.Models.Dto
 {
     public class LoginRequestDto
     {
-        [Required(ErrorMessage ="UserName is required.")]
-        public string Username { get; set; }
-        [Required(ErrorMessage = "Password is required.")]
+        [Required(ErrorMessage ="Es necesario ingresar el nombre del usuario")]
+        public string UserName { get; set; }
+        [Required(ErrorMessage ="Es necesario ingresar un password")]
         public string Password { get; set; }
     }
 }

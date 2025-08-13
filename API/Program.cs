@@ -44,11 +44,10 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddOpenApi();
 
 
-//PORT CONFIG
-// builder.WebHost.ConfigureKestrel(options =>
-// {
-//     options.ListenLocalhost(5001);
-// });
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.ListenLocalhost(5001);
+});
 
 
 var app = builder.Build();
@@ -56,18 +55,18 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI(); 
+    app.UseSwaggerUI(c =>
+    {
+        c.SwaggerEndpoint("/swagger/v1/swagger.json", "API V1");
+        c.RoutePrefix = string.Empty;
+    }); 
     app.MapOpenApi();
 }
 
-app.UseHttpsRedirection();
+//app.UseHttpsRedirection();
 
-app.UseSwagger();
-app.UseSwaggerUI(c =>
-{
-    c.SwaggerEndpoint("/swagger/v1/swagger.json", "API V1");
-    c.RoutePrefix = string.Empty; 
-});
+app.UseRouting();
+
 
 app.UseCors("AllowAll"); 
 

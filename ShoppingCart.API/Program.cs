@@ -12,6 +12,9 @@ using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Kafka
+builder.Services.AddKafkaFromConfig(builder.Configuration);
+
 // Controllers
 builder.Services.AddControllers()
     .AddJsonOptions(opts =>
@@ -94,10 +97,10 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddOpenApi();
 
 
-// builder.WebHost.ConfigureKestrel(options =>
-// {
-//     options.ListenLocalhost(5004);
-// });
+ builder.WebHost.ConfigureKestrel(options =>
+ {
+     options.ListenLocalhost(5004);
+ });
 
 var app = builder.Build();
 

@@ -5,7 +5,7 @@ namespace Products.API.Models
     public class Product
     {
         [Key]
-        public int ProductID {  get; set; }
+        public int ProductId {  get; set; }
         [Required]
         public string Name { get; set; }
         [Range(1,100)]

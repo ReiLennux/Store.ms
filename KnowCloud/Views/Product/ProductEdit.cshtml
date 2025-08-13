@@ -1,82 +1,97 @@
 ﻿@model KnowCloud.Models.Dto.ProductDto
 
-<form>
-    <div class="container mt-5 p-4 rounded shadow-lg" style="background-color:#5a189a">
-        <h2 class="text-center text-white mb-4">Editar Producto</h2>
-        <input type="hidden" asp-for="ProductID" />
+<form asp-action="ProductEdit" enctype="multipart/form-data" method="Post">
+    <div class="container mt-5 p-4 rounded shadow-lg">
+        <h2 class="text-center mb-4">Editar Producto</h2>
+        <input type="hidden" asp-for="ProductId" />
+        <input type="hidden" asp-for="ImageUrl" />
+        <input type="hidden" asp-for="ImageLocalPath" />
 
         <div class="row">
             <div class="col-md-10">
 
                 <!-- Name -->
-                <div class="form-group row mb-3">
-                    <label asp-for="Name" class="col-sm-2 col-form-label text-white fs-5">Nombre</label>
+                <div class="mb-3 row">
+                    <label class="col-sm-2 col-form-label fs-5">Nombre</label>
                     <div class="col-sm-10">
-                        <input asp-for="Name" class="form-control" placeholder="Nombre del producto" />
+                        <input asp-for="Name" class="form-control" placeholder="Enter product name" />
                         <span asp-validation-for="Name" class="text-warning small"></span>
                     </div>
                 </div>
-                <!-- CategoryName -->
-                <div class="form-group row mb-3">
-                    <label asp-for="CategoryName" class="col-sm-2 col-form-label text-white fs-5">Categoría</label>
+
+                <!-- Category -->
+                <div class="mb-3 row">
+                    <label class="col-sm-2 col-form-label fs-5">Categoría</label>
                     <div class="col-sm-10">
-                        <input asp-for="CategoryName" class="form-control" placeholder="Nombre del producto" />
+                        <input asp-for="CategoryName" class="form-control" placeholder="Enter category" />
                         <span asp-validation-for="CategoryName" class="text-warning small"></span>
                     </div>
                 </div>
+
                 <!-- Description -->
-                <div class="form-group row mb-3">
-                    <label asp-for="Description" class="col-sm-2 col-form-label text-white fs-5">Nombre</label>
+                <div class="mb-3 row">
+                    <label class="col-sm-2 col-form-label fs-5">Descripción</label>
                     <div class="col-sm-10">
-                        <textarea asp-for="Description" class="form-control" rows="4" placeholder="Descripcion del producto..." />
+                        <textarea asp-for="Description" class="form-control" rows="4" placeholder="Enter description..."></textarea>
                         <span asp-validation-for="Description" class="text-warning small"></span>
                     </div>
                 </div>
+
                 <!-- Price -->
-                <div class="form-group row mb-3">
-                    <label asp-for="Price" class="col-sm-2 col-form-label text-white fs-5">Precio</label>
+                <div class="mb-3 row">
+                    <label class="col-sm-2 col-form-label fs-5">Precio</label>
                     <div class="col-sm-10">
                         <input asp-for="Price" class="form-control" placeholder="e.g. 19.99" />
                         <span asp-validation-for="Price" class="text-warning small"></span>
                     </div>
                 </div>
+
                 <!-- Image Upload -->
-                <div class="form-group row mb-3">
-                    <label class="col-sm-2 col-form-labelcol-form-label text-white fs-5">Imagen</label>
-                    <div>
-                        <input type="file" asp-for="Image" class="form-control" />
-                        <input type="hidden" asp-for="ImageUrl" />
-                        <input type="hidden" asp-for="ImageLocalPath" />
+                <div class="mb-3 row">
+                    <label class="col-sm-2 col-form-label fs-5">Imagen</label>
+                    <div class="col-sm-10">
+                        <input asp-for="Image" type="file" class="form-control" accept="image/*" />
                         <span asp-validation-for="Image" class="text-warning small"></span>
                     </div>
-
                 </div>
 
-                <!-- Submit Button -->
+                <!-- Action Buttons -->
                 <div class="row mt-4">
-                    <div class="col-md-6 text-center">
-                        <a asp-action="ProductIndex" class="btn form-control text-white" style="background-color: #C14600;">
-                            <-- regresar
-                        </a>
+                    <div class="col-md-6">
+                        <a asp-action="ProductIndex" class="btn btn-danger w-100"> Regresar</a>
                     </div>
-                    <div class="col-md-6 text-center">
-                        <button type="submit" class="btn form-control text-white" style="background-color: #00b894;">
-                            Guardar Cambios
-                        </button>
+                    <div class="col-md-6">
+                        <button type="submit" class="btn btn-success w-100"> Actualizar Producto</button>
+                    </div>
                 </div>
             </div>
 
+            <!-- Product Image Preview -->
+            <div class="col-md-2 text-center">
+                <img src="@Model.ImageUrl" alt="Product Image" class="img-fluid rounded border mt-3"
+                     onerror="this.src='https://placehold.co/600x400'" />
+                <small class="d-block mt-2">Imagen actual</small>
+            </div>
         </div>
-
-        <div class="col-md-2 text-center">
-                <img src="@Model.ImageUrl" alt="Imagen del producto" class="img-fluid rounded border mt-3" />
-        </div>
-
-
     </div>
 </form>
 
+<script>
+    // Preview de la nueva imagen seleccionada
+    document.querySelector('input[type="file"]').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        const img = document.querySelector('img');
 
-@section Script {
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                img.src = e.target.result;
+            }
+            reader.readAsDataURL(file);
+        }
+    });
+</script>
+
+@section Scripts {
     <partial name="_ValidationScriptsPartial" />
 }

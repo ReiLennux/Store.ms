@@ -2,25 +2,26 @@
 
 namespace KnowCloud.Utility
 {
-    public class AllowedExtensionsAttribute : ValidationAttribute
+    /// <summary>
+    /// Clase que se encarga de realizar una validacion perzonalizada
+    /// </summary>
+    public class AllowedExtensionsAttribute: ValidationAttribute
     {
-        private readonly string[] _allowedExtensions;
-
-        public AllowedExtensionsAttribute(string[] allowedExtensions)
+        private readonly string[] _extensions;
+        public AllowedExtensionsAttribute(string[] extensions)
         {
-            _allowedExtensions = allowedExtensions;
+            _extensions = extensions;    
         }
-
         protected override ValidationResult IsValid(object value, ValidationContext validationContext)
         {
+            //configuramos que la variable venga envuelta en un objeto IFormFile
             var file = value as IFormFile;
-
             if (file != null)
             {
                 var extension = Path.GetExtension(file.FileName);
-                if (!_allowedExtensions.Contains(extension))
+                if (!_extensions.Contains(extension.ToLower()))
                 {
-                    return new ValidationResult("This extension is not allowed.");
+                    return new ValidationResult("Esta extension no esta permitida");
                 }
             }
             return ValidationResult.Success;

@@ -2,165 +2,297 @@
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
+
 @section Styles {
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" rel="stylesheet" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" rel="stylesheet" />
-    <style>
-        .product-card {
-            border: 1px solid #eee;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease;
-        }
-
-            .product-card:hover {
-                transform: scale(1.03);
-            }
-
-        .product-image {
-            height: 200px;
-            object-fit: cover;
-        }
-
-        .price {
-            font-weight: bold;
-            color: #28a745;
-        }
-
-        .rating i {
-            color: gold;
-        }
-    </style>
 }
 
-<div class="container mt-4 vw-100">
+<div class="container-fluid py-4">
     <!-- Header principal -->
-    <header class="store-header w-100">
+    <header class="store-header mb-4">
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-3 mb-3 mb-lg-0">
-                    <h1><i class="fas fa-store me-2"></i>KnowCloud</h1>
-                    <p class="mb-0">Los mejores productos al mejor precio</p>
+                    <h1 class="h3 mb-1">
+                        <i class="fas fa-store me-2 text-primary"></i>
+                        KnowCloud
+                    </h1>
+                    <p class="text-muted mb-0">Los mejores productos al mejor precio</p>
                 </div>
                 <div class="col-lg-6 mb-3 mb-lg-0">
-                    <div class="search-bar">
-                        <input type="text" class="form-control" id="searchInput" placeholder="¿Qué estás buscando hoy?">
-                        <button type="button" id="searchButton"><i class="fas fa-search"></i></button>
+                    <div class="input-group">
+                        <input type="text"
+                               class="form-control"
+                               id="globalSearchInput"
+                               placeholder="¿Qué estás buscando hoy?">
+                        <button class="btn btn-primary" type="button" id="globalSearchButton">
+                            <i class="fas fa-search"></i>
+                        </button>
                     </div>
                 </div>
-
+                <div class="col-lg-3 text-lg-end">
+                    <div class="d-flex justify-content-end gap-2">
+                        <button class="btn btn-outline-primary position-relative" id="cartButton">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cartBadge">
+                                0
+                            </span>
+                        </button>
+                        <button class="btn btn-outline-secondary" id="favoritesButton">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     </header>
-    <!-- Filtros -->
-    <div class="row mb-4">
-        <div class="col-md-3">
-            <label class="roboto-thin-ExtraLight-200 title-morado">Buscar producto</label>
-            <input type="text" class="form-control" id="searchInput" placeholder="Nombre del producto...">
-        </div>
-        <div class="col-md-3">
-            <label class="roboto-thin-ExtraLight-200 title-morado">Precio máximo</label>
-            <input type="number" class="form-control" id="priceFilter" placeholder="Precio máximo">
-        </div>
-        <div class="col-md-3">
-            <label class="roboto-thin-ExtraLight-200 title-morado">Valoración mínima</label>
-            <select class="form-control" id="ratingFilter">
-                <option value="">Todas</option>
-                <option value="1">1+ estrella</option>
-                <option value="2">2+ estrellas</option>
-                <option value="3">3+ estrellas</option>
-                <option value="4">4+ estrellas</option>
-            </select>
-        </div>
-        <div class="col-md-3">
-            <label class="roboto-thin-ExtraLight-200 title-morado">Ordenar por</label>
-            <select class="form-control" id="sortFilter">
-                <option value="none">Seleccionar</option>
-                <option value="priceAsc">Precio: menor a mayor</option>
-                <option value="priceDesc">Precio: mayor a menor</option>
-            </select>
-        </div>
-    </div>
 
-    <!-- Carrusel de productos destacados -->
-    <h4 class="mb-3 roboto-Medium-500 title-orange">Buscar un Producto</h4>
-    <div class="owl-carousel owl-theme mb-5">
-        <div class="item">
-            <div class="card" style="width: 18rem;">
-                <img src="https://m.media-amazon.com/images/I/71ZsWZIkQ+L._AC_SY695_.jpg" class="img-fluid card-img-top" alt="Producto 1" />
-                <div class="card-body">
-                    <h5 class="card-title title-orange">Card title</h5>
-                    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-                    <a href="#" class="btn btn-primary">Ver más</a>
-                </div>
-            </div>
-        </div>
-        <div class="item">
-            <div class="card" style="width: 18rem;">
-                <img src="https://m.media-amazon.com/images/I/61vFB6cgvbL._AC_SY606_.jpg" class="img-fluid" alt="Producto 2" />
-                <div class="card-body">
-                    <h5 class="card-title title-orange">Card title</h5>
-                    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-                    <a href="#" class="btn btn-primary">Go somewhere</a>
-                </div>
+    <div class="container">
+        <!-- Carrusel de productos destacados -->
+        <section class="mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="roboto-Medium-500 title-orange mb-0">
+                    <i class="fas fa-star me-2"></i>
+                    Productos Destacados
+                </h4>
+                <small class="text-muted">Ofertas especiales</small>
             </div>
 
-        </div>
-        <div class="item">
-            <div class="card" style="width: 18rem;">
-                <img src="https://m.media-amazon.com/images/I/61L4LlIfJ5L._AC_SX569_.jpg" class="img-fluid card-img-top" alt="Producto 3" />
-                <div class="card-body">
-                    <h5 class="card-title title-orange">Card title</h5>
-                    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-                    <a href="#" class="btn btn-primary">Go somewhere</a>
+            <div class="owl-carousel owl-theme" id="featuredCarousel">
+                @* Productos estáticos del carrusel *@
+                <div class="item">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://m.media-amazon.com/images/I/71ZsWZIkQ+L._AC_SY695_.jpg"
+                             class="card-img-top"
+                             alt="Producto Destacado 1"
+                             style="height: 200px; object-fit: cover;">
+                        <div class="card-body d-flex flex-column">
+                            <h6 class="card-title title-orange">Audífonos Inalámbricos</h6>
+                            <p class="card-text text-muted small flex-grow-1">
+                                Audífonos de alta calidad con cancelación de ruido
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-success fw-bold">$899.00</span>
+                                <button class="btn btn-primary btn-sm">Ver más</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </div>
-
-        </div>
-        <div class="item">
-            <div class="card" style="width: 18rem;">
-                <img src="https://m.media-amazon.com/images/I/51HRSbhjLvL._AC_SY741_.jpg" class="img-fluid card-img-top" alt="Producto 4" />
-                <div class="card-body">
-                    <h5 class="card-title title-orange">Card title</h5>
-                    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-                    <a href="#" class="btn btn-primary">Go somewhere</a>
+                <div class="item">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://m.media-amazon.com/images/I/61vFB6cgvbL._AC_SY606_.jpg"
+                             class="card-img-top"
+                             alt="Producto Destacado 2"
+                             style="height: 200px; object-fit: cover;">
+                        <div class="card-body d-flex flex-column">
+                            <h6 class="card-title title-orange">Laptop Gaming</h6>
+                            <p class="card-text text-muted small flex-grow-1">
+                                Laptop para gaming con procesador de última generación
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-success fw-bold">$15,999.00</span>
+                                <button class="btn btn-primary btn-sm">Ver más</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </div>
-
-        </div>
-    </div>
-    <div class="row mb-4">
-        <input type="text" id="searchInput" placeholder="Buscar producto..." class="form-control" />
-    </div>
-
-    <div id="carouselContainer" class="carousel slide" data-bs-ride="carousel">
-        <div class="carousel-inner" id="carouselItemsContainer"></div>
-    </div>
-
-    <div class="row" id="productContainer"></div>
-    <div class="text-center mt-4 mb-2">
-        <button id="loadMoreBtn" class="btn btn-primary">Cargar más</button>
-    </div>
-
-    <!-- Grid de productos -->
-    <div class="row" id="productList">
-        @foreach (var product in Model)
-        {
-            <div class="col-md-4 mb-4 product-item" data-name="@product.Name" data-price="product.Price">
-                <div class="product-card">
-                    <img src="@product.ImageUrl" class="w-100 product-image" alt="@product.Name" />
-                    <div class="p-3">
-                        <h5 class="roboto-SemiBold-600 title-morado">@product.Name</h5>
-                        <p class="price roboto-Medium-500">@string.Format("{0:c}", product.Price)</p>
-                        <a asp-action="ProductDetails" asp-route-productId="@product.ProductID"
-                           class="btn btn-outline-primary btn-sm mt-2 roboto-Light-300">Detalles</a>
-
+                <div class="item">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://m.media-amazon.com/images/I/61L4LlIfJ5L._AC_SX569_.jpg"
+                             class="card-img-top"
+                             alt="Producto Destacado 3"
+                             style="height: 200px; object-fit: cover;">
+                        <div class="card-body d-flex flex-column">
+                            <h6 class="card-title title-orange">Mouse Gaming</h6>
+                            <p class="card-text text-muted small flex-grow-1">
+                                Mouse ergonómico con iluminación RGB
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-success fw-bold">$1,299.00</span>
+                                <button class="btn btn-primary btn-sm">Ver más</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://m.media-amazon.com/images/I/51HRSbhjLvL._AC_SY741_.jpg"
+                             class="card-img-top"
+                             alt="Producto Destacado 4"
+                             style="height: 200px; object-fit: cover;">
+                        <div class="card-body d-flex flex-column">
+                            <h6 class="card-title title-orange">Smartphone</h6>
+                            <p class="card-text text-muted small flex-grow-1">
+                                Teléfono inteligente con cámara profesional
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-success fw-bold">$12,999.00</span>
+                                <button class="btn btn-primary btn-sm">Ver más</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-        }
+        </section>
+
+        <!-- Filtros y búsqueda -->
+        <section class="mb-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">
+                        <i class="fas fa-filter me-2"></i>
+                        Filtros de búsqueda
+                    </h5>
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label roboto-thin-ExtraLight-200 title-morado">
+                                <i class="fas fa-search me-1"></i>
+                                Buscar producto
+                            </label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="productSearchInput"
+                                   placeholder="Nombre del producto...">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label roboto-thin-ExtraLight-200 title-morado">
+                                <i class="fas fa-dollar-sign me-1"></i>
+                                Precio máximo
+                            </label>
+                            <input type="number"
+                                   class="form-control"
+                                   id="priceFilter"
+                                   placeholder="Precio máximo"
+                                   min="0"
+                                   step="0.01">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label roboto-thin-ExtraLight-200 title-morado">
+                                <i class="fas fa-star me-1"></i>
+                                Valoración mínima
+                            </label>
+                            <select class="form-select" id="ratingFilter">
+                                <option value="">Todas las valoraciones</option>
+                                <option value="1">1+ estrella</option>
+                                <option value="2">2+ estrellas</option>
+                                <option value="3">3+ estrellas</option>
+                                <option value="4">4+ estrellas</option>
+                                <option value="5">5 estrellas</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label roboto-thin-ExtraLight-200 title-morado">
+                                <i class="fas fa-sort me-1"></i>
+                                Ordenar por
+                            </label>
+                            <select class="form-select" id="sortFilter">
+                                <option value="none">Seleccionar orden</option>
+                                <option value="priceAsc">Precio: menor a mayor</option>
+                                <option value="priceDesc">Precio: mayor a menor</option>
+                                <option value="nameAsc">Nombre: A-Z</option>
+                                <option value="nameDesc">Nombre: Z-A</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <button class="btn btn-primary me-2" id="applyFiltersBtn">
+                                <i class="fas fa-check me-1"></i>
+                                Aplicar filtros
+                            </button>
+                            <button class="btn btn-outline-secondary" id="clearFiltersBtn">
+                                <i class="fas fa-times me-1"></i>
+                                Limpiar filtros
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Indicador de resultados -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0">
+                <i class="fas fa-box me-2"></i>
+                Catálogo de Productos
+            </h5>
+            <div class="text-muted">
+                <span id="productCount">@Model.Count()</span> productos encontrados
+            </div>
+        </div>
+
+        <!-- Grid de productos del modelo -->
+        <div class="row g-4" id="productList">
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var product in Model)
+                {
+                    <div class="col-lg-3 col-md-4 col-sm-6 product-item"
+                         data-name="@product.Name?.ToLower()"
+                         data-price="@product.Price">
+                        <div class="card h-100 shadow-sm product-card">
+                            <div class="position-relative">
+                                <img src="@product.ImageUrl"
+                                     class="card-img-top product-image"
+                                     alt="@product.Name"
+                                     style="height: 200px; object-fit: cover;" />
+                                <div class="position-absolute top-0 end-0 m-2">
+                                    <button class="btn btn-light btn-sm rounded-circle favorite-btn"
+                                            data-product-id="@product.ProductId">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <h6 class="card-title roboto-SemiBold-600 title-morado">@product.Name</h6>
+                                <p class="card-text text-muted small flex-grow-1">@product.Description</p>
+                                <div class="mt-auto">
+                                    <div class="d-grid gap-2">
+                                        <a asp-action="ProductDetails"
+                                           asp-route-productId="@product.ProductId"
+                                           class="btn btn-outline-primary btn-sm roboto-Light-300">
+                                            <i class="fas fa-eye me-1"></i>
+                                            Ver detalles
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12">
+                    <div class="text-center py-5">
+                        <i class="fas fa-box-open text-muted" style="font-size: 4rem;"></i>
+                        <h4 class="text-muted mt-3">No hay productos disponibles</h4>
+                        <p class="text-muted">Intenta ajustar los filtros de búsqueda</p>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Productos dinámicos cargados por AJAX -->
+        <div class="row g-4" id="dynamicProductContainer"></div>
+
+        <!-- Botón cargar más -->
+        <div class="text-center mt-4">
+            <button id="loadMoreBtn" class="btn btn-primary btn-lg">
+                <i class="fas fa-plus me-2"></i>
+                Cargar más productos
+            </button>
+        </div>
+
+        <!-- Loading spinner -->
+        <div class="text-center my-4 d-none" id="loadingSpinner">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Cargando...</span>
+            </div>
+            <p class="mt-2 text-muted">Cargando productos...</p>
+        </div>
     </div>
 </div>
 
@@ -168,114 +300,248 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
     <script>
+        // Configuración global
         let currentPage = 1;
-        const pageSize = 10;
+        const pageSize = 12;
         let currentSearch = '';
-
-        const API_ROUTES = {
-          products: '/api/productos', // <-- reemplaza esta ruta
-          carousel: '/api/productos/promociones', // <-- reemplaza esta ruta
+        let appliedFilters = {
+            search: '',
+            maxPrice: '',
+            minRating: '',
+            sortBy: 'none'
         };
 
+        // Rutas de API
+        const API_ROUTES = {
+            products: '/api/productos',
+            carousel: '/api/productos/promociones',
+        };
+
+        // Inicialización
         $(document).ready(function () {
-          loadProducts();
-          loadCarousel();
-
-          $('#searchInput').on('keyup', function () {
-            currentSearch = $(this).val();
-            currentPage = 1;
-            $('#productContainer').empty();
-            loadProducts();
-          });
-
-          $('#loadMoreBtn').on('click', function () {
-            currentPage++;
-            loadProducts();
-          });
+            initializeCarousel();
+            initializeEventHandlers();
+            loadDynamicProducts();
+            updateCartBadge();
         });
 
-        function loadProducts() {
-          $.ajax({
-            url: `${API_ROUTES.products}?page=${currentPage}&pageSize=${pageSize}&search=${currentSearch}`,
-            method: 'GET',
-            success: function (data) {
-              renderProducts(data);
-              if (data.length < pageSize) {
-                $('#loadMoreBtn').hide();
-              } else {
-                $('#loadMoreBtn').show();
-              }
-            },
-            error: function () {
-              console.error('Error cargando productos');
+        // Inicializar carrusel
+        function initializeCarousel() {
+            $('#featuredCarousel').owlCarousel({
+                loop: true,
+                margin: 20,
+                nav: true,
+                dots: true,
+                autoplay: true,
+                autoplayTimeout: 5000,
+                responsive: {
+                    0: { items: 1 },
+                    576: { items: 2 },
+                    768: { items: 3 },
+                    992: { items: 4 }
+                }
+            });
+        }
+
+        // Inicializar event handlers
+        function initializeEventHandlers() {
+            // Búsqueda global
+            $('#globalSearchInput').on('keypress', function (e) {
+                if (e.which === 13) {
+                    performGlobalSearch();
+                }
+            });
+            $('#globalSearchButton').on('click', performGlobalSearch);
+
+            // Aplicar filtros
+            $('#applyFiltersBtn').on('click', applyFilters);
+            $('#clearFiltersBtn').on('click', clearFilters);
+
+            // Cargar más productos
+            $('#loadMoreBtn').on('click', function () {
+                currentPage++;
+                loadDynamicProducts();
+            });
+
+            // Favoritos
+            $(document).on('click', '.favorite-btn', toggleFavorite);
+
+            // Filtro en tiempo real para productos estáticos
+            $('#productSearchInput').on('keyup', filterStaticProducts);
+        }
+
+        // Búsqueda global
+        function performGlobalSearch() {
+            const searchTerm = $('#globalSearchInput').val();
+            $('#productSearchInput').val(searchTerm);
+            applyFilters();
+        }
+
+        // Aplicar filtros
+        function applyFilters() {
+            appliedFilters = {
+                search: $('#productSearchInput').val(),
+                maxPrice: $('#priceFilter').val(),
+                minRating: $('#ratingFilter').val(),
+                sortBy: $('#sortFilter').val()
+            };
+
+            currentPage = 1;
+            $('#dynamicProductContainer').empty();
+            filterStaticProducts();
+            loadDynamicProducts();
+        }
+
+        // Limpiar filtros
+        function clearFilters() {
+            $('#productSearchInput').val('');
+            $('#priceFilter').val('');
+            $('#ratingFilter').val('');
+            $('#sortFilter').val('none');
+            $('#globalSearchInput').val('');
+
+            appliedFilters = {
+                search: '',
+                maxPrice: '',
+                minRating: '',
+                sortBy: 'none'
+            };
+
+            currentPage = 1;
+            $('#dynamicProductContainer').empty();
+            $('.product-item').show();
+            loadDynamicProducts();
+        }
+
+        // Filtrar productos estáticos
+        function filterStaticProducts() {
+            const searchTerm = $('#productSearchInput').val().toLowerCase();
+            const maxPrice = parseFloat($('#priceFilter').val()) || Infinity;
+
+            let visibleCount = 0;
+            $('.product-item').each(function () {
+                const name = $(this).data('name') || '';
+                const price = parseFloat($(this).data('price')) || 0;
+
+                const matchesSearch = !searchTerm || name.includes(searchTerm);
+                const matchesPrice = price <= maxPrice;
+
+                if (matchesSearch && matchesPrice) {
+                    $(this).show();
+                    visibleCount++;
+                } else {
+                    $(this).hide();
+                }
+            });
+
+            updateProductCount(visibleCount);
+        }
+
+        // Cargar productos dinámicos
+        function loadDynamicProducts() {
+            $('#loadingSpinner').removeClass('d-none');
+
+            const params = new URLSearchParams({
+                page: currentPage,
+                pageSize: pageSize,
+                search: appliedFilters.search,
+                maxPrice: appliedFilters.maxPrice,
+                minRating: appliedFilters.minRating,
+                sortBy: appliedFilters.sortBy
+            });
+
+            $.ajax({
+                url: `${API_ROUTES.products}?${params.toString()}`,
+                method: 'GET',
+                success: function (data) {
+                    renderDynamicProducts(data);
+
+                    if (data.length < pageSize) {
+                        $('#loadMoreBtn').hide();
+                    } else {
+                        $('#loadMoreBtn').show();
+                    }
+                },
+                error: function () {
+                    console.error('Error cargando productos');
+                    alert('Error al cargar productos. Por favor intenta nuevamente.');
+                },
+                complete: function () {
+                    $('#loadingSpinner').addClass('d-none');
+                }
+            });
+        }
+
+        // Renderizar productos dinámicos
+        function renderDynamicProducts(products) {
+            products.forEach(product => {
+                const cardHtml = `
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="card h-100 shadow-sm product-card">
+                            <div class="position-relative">
+                                <img src="${product.imagenUrl}"
+                                     class="card-img-top"
+                                     alt="${product.nombre}"
+                                     style="height: 200px; object-fit: cover;" />
+                                <div class="position-absolute top-0 end-0 m-2">
+                                    <button class="btn btn-light btn-sm rounded-circle favorite-btn"
+                                            data-product-id="${product.id}">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <h6 class="card-title">${product.nombre}</h6>
+                                <p class="card-text text-muted small flex-grow-1">${product.descripcion}</p>
+                                <div class="mt-auto">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="h6 text-success mb-0">$${product.precio}</span>
+                                        ${product.rating ? `
+                                            <div class="text-warning small">
+                                                ${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5 - Math.floor(product.rating))}
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                    <div class="d-grid gap-2">
+                                        <button class="btn btn-outline-primary btn-sm view-details"
+                                                data-id="${product.id}">
+                                            <i class="fas fa-eye me-1"></i>
+                                            Ver detalles
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                $('#dynamicProductContainer').append(cardHtml);
+            });
+        }
+
+        // Toggle favorito
+        function toggleFavorite() {
+            const $btn = $(this);
+            const $icon = $btn.find('i');
+
+            if ($icon.hasClass('far')) {
+                $icon.removeClass('far').addClass('fas');
+                $btn.removeClass('btn-light').addClass('btn-danger');
+            } else {
+                $icon.removeClass('fas').addClass('far');
+                $btn.removeClass('btn-danger').addClass('btn-light');
             }
-          });
         }
 
-        function loadCarousel() {
-          $.ajax({
-            url: API_ROUTES.carousel,
-            method: 'GET',
-            success: function (data) {
-              renderCarousel(data);
-            },
-            error: function () {
-              console.error('Error cargando promociones');
-            }
-          });
+        // Actualizar contador de productos
+        function updateProductCount(count) {
+            $('#productCount').text(count);
         }
 
-        function renderProducts(products) {
-          products.forEach(product => {
-            const cardHtml = `
-              <div class="col-md-4 mb-4">
-                <div class="card">
-                  <img src="${product.imagenUrl}" class="card-img-top" alt="${product.nombre}" />
-                  <div class="card-body">
-                    <h5 class="card-title">${product.nombre}</h5>
-                    <p class="card-text">${product.descripcion}</p>
-                    <p class="text-success fw-bold">$${product.precio}</p>
-                    <button class="btn btn-primary add-to-cart" data-id="${product.id}">Agregar al carrito</button>
-                  </div>
-                </div>
-              </div>
-            `;
-            $('#productContainer').append(cardHtml);
-          });
-
-          $('.add-to-cart').off('click').on('click', function () {
-            const productId = $(this).data('id');
-            addToCart(productId);
-          });
-        }
-
-        function renderCarousel(promotions) {
-          $('#carouselItemsContainer').empty();
-          promotions.forEach((item, index) => {
-            $('#carouselItemsContainer').append(`
-              <div class="carousel-item ${index === 0 ? 'active' : ''}">
-                <img src="${item.imagenUrl}" class="d-block w-100" alt="${item.titulo}" />
-                <div class="carousel-caption d-none d-md-block">
-                  <h5>${item.titulo}</h5>
-                  <p>${item.descripcion}</p>
-                </div>
-              </div>
-            `);
-          });
-        }
-
-        function addToCart(productId) {
-          let cart = JSON.parse(localStorage.getItem('cart')) || [];
-          const index = cart.findIndex(p => p.id === productId);
-
-          if (index > -1) {
-            cart[index].cantidad++;
-          } else {
-            cart.push({ id: productId, cantidad: 1 });
-          }
-
-          localStorage.setItem('cart', JSON.stringify(cart));
-          alert('Producto agregado al carrito');
+        // Actualizar badge del carrito
+        function updateCartBadge() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.cantidad, 0);
+            $('#cartBadge').text(totalItems);
         }
     </script>
 }
