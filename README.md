@@ -1,4 +1,4 @@
-# 🛍️ Store.ms — Tienda de microservicios con .NET 9
+# Store.ms — Tienda de microservicios con .NET 9
 
 <div align="center">
 
@@ -15,13 +15,13 @@
 
 ---
 
-## 📖 Descripción
+## Descripción
 
 Store.ms organiza una tienda en microservicios ASP.NET Core sobre .NET 9. Auth gestiona usuarios y roles con Identity y JWT; Products y Coupon mantienen el catálogo y los cupones; ShoppingCart y Order coordinan el carrito y los pedidos, se comunican con Product y Coupon por HTTP y publican eventos en Kafka; Order integra Stripe para pagos. Un gateway Ocelot expone un único punto de entrada y KnowCloud ofrece una interfaz MVC con carga de imágenes en Azure Blob Storage.
 
 ---
 
-## ✨ Características destacadas
+## Características destacadas
 
 - **Autenticación y roles**: ASP.NET Core Identity, JWT Bearer y endpoint de asignación de roles.
 - **Catálogo de productos**: alta, edición, borrado, consulta paginada y carga de imágenes.
@@ -35,7 +35,7 @@ Store.ms organiza una tienda en microservicios ASP.NET Core sobre .NET 9. Auth g
 
 ---
 
-## 🏗️ Arquitectura
+## Arquitectura
 
 ```mermaid
 flowchart TB
@@ -85,7 +85,7 @@ Los microservicios que fijan el puerto lo hacen con Kestrel en `Program.cs` (`Li
 
 ---
 
-## 🔌 Endpoints
+## Endpoints
 
 ### Auth.API — `http://localhost:5001`
 
@@ -160,7 +160,7 @@ Los microservicios que fijan el puerto lo hacen con Kestrel en `Program.cs` (`Li
 
 ---
 
-## 🛠️ Tecnologías principales
+## Tecnologías principales
 
 - .NET 9, ASP.NET Core y Entity Framework Core 9.
 - SQL Server.
@@ -175,7 +175,7 @@ Los microservicios que fijan el puerto lo hacen con Kestrel en `Program.cs` (`Li
 
 ---
 
-## ⚙️ Configuración y ejecución local
+## Configuración y ejecución local
 
 ### 1. Requisitos previos
 
@@ -247,7 +247,7 @@ Los archivos `.http` de cada proyecto (`API/API.http`, `Products.API/Products.AP
 
 ---
 
-## 🚀 CI/CD
+## CI/CD
 
 El workflow [`.github/workflows/compilar_y_desplegar.yml`](.github/workflows/compilar_y_desplegar.yml) se ejecuta en:
 
@@ -258,7 +258,7 @@ Pasos: checkout, setup de .NET `9.0.X`, `dotnet --info`, caché NuGet, restore, 
 
 ---
 
-## 📂 Estructura del proyecto
+## Estructura del proyecto
 
 ```text
 Store.ms/
@@ -277,6 +277,6 @@ Store.ms/
 
 ---
 
-## 📄 Licencia
+## Licencia
 
 MIT. Consulta [`LICENSE.txt`](LICENSE.txt).
